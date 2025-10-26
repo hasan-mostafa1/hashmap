@@ -94,6 +94,30 @@ class LinkedList {
     return null;
   }
 
+  containsKey(key) {
+    let currentNode = this.#head;
+    while (currentNode) {
+      if (currentNode.key === key) {
+        return true;
+      }
+      currentNode = currentNode.nextNode;
+    }
+    return false;
+  }
+
+  findKey(key) {
+    let currentIndex = 0;
+    let currentNode = this.#head;
+    while (currentNode) {
+      if (currentNode.key === key) {
+        return currentIndex;
+      }
+      currentNode = currentNode.nextNode;
+      currentIndex++;
+    }
+    return null;
+  }
+
   toString() {
     let currentNode = this.#head;
     let result = "";
