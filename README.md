@@ -1,2 +1,3 @@
 # hashmap
-JS implementation for hashmap.
+
+JS implementation of hashmap.
