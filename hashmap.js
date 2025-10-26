@@ -3,14 +3,14 @@ import { LinkedList } from "./linked-list.js";
 class HashMap {
   #capacity;
   #hashMapArray;
-  #loadFactor = 0.7;
+  #loadFactor = 0.75;
 
   constructor(capacity = 16) {
     this.#capacity = capacity;
     this.#hashMapArray = new Array(capacity);
   }
 
-  hash(key) {
+  #hash(key) {
     let hashCode = 0;
 
     const primeNumber = 31;
@@ -23,7 +23,7 @@ class HashMap {
   }
 
   set(key, value) {
-    const hashCode = this.hash(key);
+    const hashCode = this.#hash(key);
     const bucket = this.#hashMapArray[hashCode];
     if (!bucket) {
       const list = new LinkedList();
@@ -45,7 +45,7 @@ class HashMap {
   }
 
   get(key) {
-    const hashCode = this.hash(key);
+    const hashCode = this.#hash(key);
     const bucket = this.#hashMapArray[hashCode];
     if (bucket) {
       const nodeIndex = bucket.findKey(key);
@@ -58,7 +58,7 @@ class HashMap {
   }
 
   has(key) {
-    const hashCode = this.hash(key);
+    const hashCode = this.#hash(key);
     const bucket = this.#hashMapArray[hashCode];
     if (bucket) {
       if (bucket.containsKey(key)) {
@@ -69,7 +69,7 @@ class HashMap {
   }
 
   remove(key) {
-    const hashCode = this.hash(key);
+    const hashCode = this.#hash(key);
     const bucket = this.#hashMapArray[hashCode];
     if (bucket && bucket.containsKey(key)) {
       const nodeIndex = bucket.findKey(key);
@@ -147,7 +147,7 @@ class HashMap {
     // get the entries
     const entries = this.entries();
     entries.forEach((entry) => {
-      const hashCode = this.hash(entry[0]);
+      const hashCode = this.#hash(entry[0]);
       const bucket = newHashMapArray[hashCode];
       if (!bucket) {
         const list = new LinkedList();
