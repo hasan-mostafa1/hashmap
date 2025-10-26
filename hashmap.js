@@ -85,6 +85,28 @@ class HashMap {
     }
     return numberOfStoredKeys;
   }
+
+  clear() {
+    for (let i = 0; i < this.#capacity; i++) {
+      if (this.#hashMapArray[i]) {
+        this.#hashMapArray[i] = undefined;
+      }
+    }
+  }
+
+  keys() {
+    let keysArray = [];
+    for (let i = 0; i < this.#capacity; i++) {
+      if (this.#hashMapArray[i]) {
+        let currentNode = this.#hashMapArray[i].head;
+        while (currentNode) {
+          keysArray.push(currentNode.key);
+          currentNode = currentNode.nextNode;
+        }
+      }
+    }
+    return keysArray;
+  }
 }
 
 export { HashMap };
