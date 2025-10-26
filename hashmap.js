@@ -64,6 +64,27 @@ class HashMap {
     }
     return false;
   }
+
+  remove(key) {
+    const hashCode = this.hash(key);
+    const bucket = this.#hashMapArray[hashCode];
+    if (bucket && bucket.containsKey(key)) {
+      const nodeIndex = bucket.findKey(key);
+      bucket.removeAt(nodeIndex);
+      return true;
+    }
+    return false;
+  }
+
+  length() {
+    let numberOfStoredKeys = 0;
+    for (let i = 0; i < this.#capacity; i++) {
+      if (this.#hashMapArray[i]) {
+        numberOfStoredKeys += this.#hashMapArray[i].size();
+      }
+    }
+    return numberOfStoredKeys;
+  }
 }
 
 export { HashMap };
