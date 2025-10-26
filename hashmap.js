@@ -39,6 +39,30 @@ class HashMap {
     }
     // check growth ability
   }
+
+  get(key) {
+    const hashCode = this.hash(key);
+    const bucket = this.#hashMapArray[hashCode];
+    if (bucket) {
+      const nodeIndex = bucket.findKey(key);
+      const node = bucket.at(nodeIndex);
+      if (node) {
+        return node.value;
+      }
+    }
+    return null;
+  }
+
+  has(key) {
+    const hashCode = this.hash(key);
+    const bucket = this.#hashMapArray[hashCode];
+    if (bucket) {
+      if (bucket.containsKey(key)) {
+        return true;
+      }
+    }
+    return false;
+  }
 }
 
 export { HashMap };
