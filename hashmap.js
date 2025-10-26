@@ -1,3 +1,5 @@
+import { LinkedList } from "./linked-list.js";
+
 class HashMap {
   #capacity;
   #hashMapArray;
@@ -19,4 +21,24 @@ class HashMap {
 
     return hashCode;
   }
+
+  set(key, value) {
+    const hashCode = this.hash(key);
+    if (!this.#hashMapArray[hashCode]) {
+      const list = new LinkedList();
+      list.append(key, value);
+      this.#hashMapArray[hashCode] = list;
+    } else {
+      const nodeIndex = this.#hashMapArray[hashCode].findKey(key);
+      const node = this.#hashMapArray[hashCode].at(nodeIndex);
+      if (node) {
+        node.value = value;
+      } else {
+        this.#hashMapArray[hashCode].append(key, value);
+      }
+    }
+    // check growth ability
+  }
 }
+
+export { HashMap };
