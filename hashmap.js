@@ -39,6 +39,9 @@ class HashMap {
       }
     }
     // check growth ability
+    if (this.length() > this.#capacity * this.#loadFactor) {
+      this.#grow();
+    }
   }
 
   get(key) {
@@ -134,6 +137,27 @@ class HashMap {
       }
     }
     return entriesArray;
+  }
+
+  #grow() {
+    // double the capacity
+    this.#capacity *= 2;
+    // create double size array
+    const newHashMapArray = new Array(this.#capacity);
+    // get the entries
+    const entries = this.entries();
+    entries.forEach((entry) => {
+      const hashCode = this.hash(entry[0]);
+      const bucket = newHashMapArray[hashCode];
+      if (!bucket) {
+        const list = new LinkedList();
+        list.append(entry[0], entry[1]);
+        newHashMapArray[hashCode] = list;
+      } else {
+        bucket.append(entry[0], entry[1]);
+      }
+    });
+    this.#hashMapArray = newHashMapArray;
   }
 }
 
