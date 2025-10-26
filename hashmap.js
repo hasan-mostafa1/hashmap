@@ -24,6 +24,9 @@ class HashMap {
 
   set(key, value) {
     const hashCode = this.#hash(key);
+    if (hashCode < 0 || hashCode >= this.#hashMapArray.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
     const bucket = this.#hashMapArray[hashCode];
     if (!bucket) {
       const list = new LinkedList();
@@ -46,6 +49,9 @@ class HashMap {
 
   get(key) {
     const hashCode = this.#hash(key);
+    if (hashCode < 0 || hashCode >= this.#hashMapArray.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
     const bucket = this.#hashMapArray[hashCode];
     if (bucket) {
       const nodeIndex = bucket.findKey(key);
@@ -59,6 +65,9 @@ class HashMap {
 
   has(key) {
     const hashCode = this.#hash(key);
+    if (hashCode < 0 || hashCode >= this.#hashMapArray.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
     const bucket = this.#hashMapArray[hashCode];
     if (bucket) {
       if (bucket.containsKey(key)) {
@@ -70,6 +79,9 @@ class HashMap {
 
   remove(key) {
     const hashCode = this.#hash(key);
+    if (hashCode < 0 || hashCode >= this.#hashMapArray.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
     const bucket = this.#hashMapArray[hashCode];
     if (bucket && bucket.containsKey(key)) {
       const nodeIndex = bucket.findKey(key);
