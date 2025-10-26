@@ -107,6 +107,34 @@ class HashMap {
     }
     return keysArray;
   }
+
+  values() {
+    let valuesArray = [];
+    for (let i = 0; i < this.#capacity; i++) {
+      if (this.#hashMapArray[i]) {
+        let currentNode = this.#hashMapArray[i].head;
+        while (currentNode) {
+          valuesArray.push(currentNode.value);
+          currentNode = currentNode.nextNode;
+        }
+      }
+    }
+    return valuesArray;
+  }
+
+  entries() {
+    let entriesArray = [];
+    for (let i = 0; i < this.#capacity; i++) {
+      if (this.#hashMapArray[i]) {
+        let currentNode = this.#hashMapArray[i].head;
+        while (currentNode) {
+          entriesArray.push([currentNode.key, currentNode.value]);
+          currentNode = currentNode.nextNode;
+        }
+      }
+    }
+    return entriesArray;
+  }
 }
 
 export { HashMap };
